@@ -1,93 +1,227 @@
 <!DOCTYPE html><html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Resume Analysis</title><!-- Chart.js for Pie Chart -->
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
+    <title>Resume Analysis</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-    body {
-        font-family: Arial, sans-serif;
-        background: linear-gradient(to right, #36d1dc, #5b86e5);
+    * {
         margin: 0;
-        text-align: center;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Inter', sans-serif;
+        background: linear-gradient(135deg, #36d1dc 0%, #5b86e5 100%);
+        min-height: 100vh;
         color: #333;
+        padding: 20px;
     }
 
     .container {
-        width: 70%;
-        margin: auto;
-        margin-top: 40px;
+        max-width: 800px;
+        margin: 40px auto;
         background: white;
-        padding: 25px;
-        border-radius: 12px;
-        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.3);
     }
 
     h1 {
-        color: #444;
+        color: #2d3748;
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 30px;
     }
 
-    /* Chart */
+    .score-display {
+        font-size: 3rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin: 20px 0;
+    }
+
+    .score-label {
+        color: #718096;
+        font-size: 1.1rem;
+        font-weight: 500;
+    }
+
     canvas {
-        max-width: 300px;
-        margin: 20px auto;
+        max-width: 280px;
+        margin: 30px auto;
     }
 
-    /* Cards */
     .card {
-        padding: 15px;
-        margin-top: 20px;
-        border-radius: 10px;
+        padding: 25px;
+        margin-top: 25px;
+        border-radius: 15px;
+        animation: slideUp 0.5s ease;
+    }
+
+    .card h3 {
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 15px;
+        color: #2d3748;
+    }
+
+    .matched {
+        background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+        border-left: 5px solid #28a745;
     }
 
     .missing {
-        background: #ffe6e6;
+        background: linear-gradient(135deg, #ffe6e6 0%, #ffc9c9 100%);
+        border-left: 5px solid #dc3545;
+    }
+
+    .extra {
+        background: linear-gradient(135deg, #cce5ff 0%, #b3d7ff 100%);
+        border-left: 5px solid #007bff;
+    }
+
+    .categories {
+        background: linear-gradient(135deg, #fff3cd 0%, #ffe69c 100%);
+        border-left: 5px solid #ffc107;
     }
 
     ul {
         list-style: none;
         padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
     }
 
     li {
-        padding: 5px;
-        font-weight: bold;
+        padding: 8px 16px;
+        background: rgba(255,255,255,0.7);
+        border-radius: 20px;
+        font-weight: 500;
+        font-size: 0.9rem;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
     }
 
-    /* Button */
+    .categories p {
+        font-size: 0.95rem;
+        color: #4a5568;
+        margin: 8px 0;
+    }
+
+    .categories strong {
+        color: #2d3748;
+    }
+
     .btn {
         display: inline-block;
-        margin-top: 20px;
-        padding: 10px 20px;
-        background: #5b86e5;
+        margin-top: 30px;
+        padding: 15px 40px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
         color: white;
-        border-radius: 6px;
+        border-radius: 12px;
         text-decoration: none;
+        font-weight: 600;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
     }
 
     .btn:hover {
-        background: #3c63c4;
+        transform: translateY(-2px);
+        box-shadow: 0 15px 30px rgba(102, 126, 234, 0.5);
+    }
+
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .container {
+            padding: 25px;
+            margin: 20px auto;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+        }
+
+        .score-display {
+            font-size: 2.5rem;
+        }
     }
 </style>
 
-</head><body><div class="container"><h1>Resume Match Analysis</h1>
+</head><body><div class="container">
+    <h1>📊 Resume Match Analysis</h1>
+    
+    {% if job_role %}
+    <p style="color: #718096; font-size: 1.1rem; margin-bottom: 20px;">Target Role: <strong>{{ job_role }}</strong></p>
+    {% endif %}
 
-<!-- Pie Chart -->
-<canvas id="scoreChart"></canvas>
+    <div style="text-align: center;">
+        <p class="score-label">Match Score</p>
+        <div class="score-display">{{ score }}%</div>
+    </div>
 
-<h2>{{ score }}% Match</h2>
+    <canvas id="scoreChart"></canvas>
 
-<!-- Missing Skills -->
-<div class="card missing">
-    <h3>Missing Skills</h3>
-    <ul>
+    <!-- Matched Skills -->
+    <div class="card matched">
+        <h3>✓ Matched Skills</h3>
+        <ul>
+            {% for skill in matched %}
+            <li>{{ skill }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <!-- Missing Skills -->
+    <div class="card missing">
+        <h3>✗ Missing Skills</h3>
+        <ul>
+            {% for skill in missing %}
+            <li>{{ skill }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <!-- Extra Skills (Bonus) -->
+    {% if extra %}
+    <div class="card extra">
+        <h3>★ Extra Skills (Bonus)</h3>
+        <ul>
+            {% for skill in extra %}
+            <li>{{ skill }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <!-- Skill Categories -->
+    <div class="card categories">
+        <h3>Skill Categories</h3>
+        <p><strong>Matched:</strong> {{ matched_categories }}</p>
+        <p><strong>Missing:</strong> {{ missing_categories }}</p>
+    </div>
+
+    <form action="/suggestions" method="post">
         {% for skill in missing %}
-        <li>{{ skill }}</li>
+        <input type="hidden" name="missing_skills" value="{{ skill }}">
         {% endfor %}
-    </ul>
-</div>
-
-<a href="/suggestions" class="btn">Next → Suggestions</a>
+        <button type="submit" class="btn">Next → Suggestions</button>
+    </form>
 
 </div><!-- Chart Script --><script>
     var score = {{ score }};
