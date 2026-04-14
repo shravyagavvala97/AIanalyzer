@@ -1,0 +1,138 @@
+<!DOCTYPE html><html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Suggestions</title><style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to right, #ff9a9e, #fad0c4);
+        margin: 0;
+        text-align: center;
+    }
+
+    .container {
+        width: 70%;
+        margin: auto;
+        margin-top: 30px;
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+        color: #333;
+    }
+
+    .card {
+        padding: 15px;
+        margin-top: 20px;
+        border-radius: 10px;
+    }
+
+    .skills {
+        background: #ffe6e6;
+    }
+
+    .suggestions {
+        background: #fff3cd;
+    }
+
+    .resources {
+        background: #d4edda;
+    }
+
+    .jobs {
+        background: #cce5ff;
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    li {
+        padding: 6px;
+        font-weight: bold;
+    }
+
+    a {
+        color: #007bff;
+        text-decoration: none;
+    }
+
+    .btn {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 10px 20px;
+        background: #ff6f61;
+        color: white;
+        border-radius: 6px;
+        text-decoration: none;
+    }
+
+    .btn:hover {
+        background: #e85c50;
+    }
+</style>
+
+</head><body><div class="container"><h1>AI Career Suggestions</h1>
+
+<!-- Missing Skills -->
+<div class="card skills">
+    <h3>Missing Skills You Should Learn</h3>
+    <ul>
+        {% for skill in missing %}
+        <li>{{ skill }}</li>
+        {% endfor %}
+    </ul>
+</div>
+
+<!-- Suggestions -->
+<div class="card suggestions">
+    <h3>Improvement Suggestions</h3>
+    <ul>
+        {% for s in suggestions %}
+        <li>{{ s }}</li>
+        {% endfor %}
+    </ul>
+</div>
+
+<!-- Learning Resources -->
+<div class="card resources">
+    <h3>Learning Resources</h3>
+    <ul>
+        <li><a href="https://www.w3schools.com/">Learn basics on W3Schools</a></li>
+        <li><a href="https://www.geeksforgeeks.org/">Practice on GeeksforGeeks</a></li>
+        <li><a href="https://www.coursera.org/">Courses on Coursera</a></li>
+        <li><a href="https://www.udemy.com/">Skill courses on Udemy</a></li>
+    </ul>
+</div>
+
+<!-- Job Suggestions -->
+<div class="card jobs">
+    <h3>Job Roles You Can Try</h3>
+    <ul>
+        {% if "python" in skills %}
+        <li>Python Developer</li>
+        <li>Data Analyst</li>
+        {% endif %}
+
+        {% if "java" in skills %}
+        <li>Java Developer</li>
+        {% endif %}
+
+        {% if "html" in skills or "css" in skills %}
+        <li>Frontend Developer</li>
+        <li>Web Designer</li>
+        {% endif %}
+
+        {% if "machine learning" in skills %}
+        <li>Machine Learning Engineer</li>
+        {% endif %}
+    </ul>
+</div>
+
+<a href="/" class="btn">⬅ Back to Home</a>
+
+</div></body>
+</html>

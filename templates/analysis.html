@@ -1,0 +1,112 @@
+<!DOCTYPE html><html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Resume Analysis</title><!-- Chart.js for Pie Chart -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to right, #36d1dc, #5b86e5);
+        margin: 0;
+        text-align: center;
+        color: #333;
+    }
+
+    .container {
+        width: 70%;
+        margin: auto;
+        margin-top: 40px;
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+        color: #444;
+    }
+
+    /* Chart */
+    canvas {
+        max-width: 300px;
+        margin: 20px auto;
+    }
+
+    /* Cards */
+    .card {
+        padding: 15px;
+        margin-top: 20px;
+        border-radius: 10px;
+    }
+
+    .missing {
+        background: #ffe6e6;
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    li {
+        padding: 5px;
+        font-weight: bold;
+    }
+
+    /* Button */
+    .btn {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 10px 20px;
+        background: #5b86e5;
+        color: white;
+        border-radius: 6px;
+        text-decoration: none;
+    }
+
+    .btn:hover {
+        background: #3c63c4;
+    }
+</style>
+
+</head><body><div class="container"><h1>Resume Match Analysis</h1>
+
+<!-- Pie Chart -->
+<canvas id="scoreChart"></canvas>
+
+<h2>{{ score }}% Match</h2>
+
+<!-- Missing Skills -->
+<div class="card missing">
+    <h3>Missing Skills</h3>
+    <ul>
+        {% for skill in missing %}
+        <li>{{ skill }}</li>
+        {% endfor %}
+    </ul>
+</div>
+
+<a href="/suggestions" class="btn">Next → Suggestions</a>
+
+</div><!-- Chart Script --><script>
+    var score = {{ score }};
+    var remaining = 100 - score;
+
+    var ctx = document.getElementById('scoreChart').getContext('2d');
+
+    new Chart(ctx, {
+        type: 'pie',
+        data: {
+            labels: ['Matched', 'Remaining'],
+            datasets: [{
+                data: [score, remaining],
+                backgroundColor: ['#28a745', '#dc3545']
+            }]
+        },
+        options: {
+            responsive: true
+        }
+    });
+</script></body>
+</html>
