@@ -1,81 +1,177 @@
 <!DOCTYPE html><html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>AI Suggestions</title><style>
-    body {
-        font-family: Arial, sans-serif;
-        background: linear-gradient(to right, #ff9a9e, #fad0c4);
+    <title>AI Suggestions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    * {
         margin: 0;
-        text-align: center;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Inter', sans-serif;
+        background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+        min-height: 100vh;
+        color: #333;
+        padding: 20px;
     }
 
     .container {
-        width: 70%;
-        margin: auto;
-        margin-top: 30px;
+        max-width: 900px;
+        margin: 40px auto;
         background: white;
-        padding: 25px;
-        border-radius: 12px;
-        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.3);
     }
 
     h1 {
-        color: #333;
+        color: #2d3748;
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 30px;
     }
 
     .card {
-        padding: 15px;
-        margin-top: 20px;
-        border-radius: 10px;
+        padding: 25px;
+        margin-top: 25px;
+        border-radius: 15px;
+        animation: slideUp 0.5s ease;
+    }
+
+    .card h3 {
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 15px;
+        color: #2d3748;
     }
 
     .skills {
-        background: #ffe6e6;
+        background: linear-gradient(135deg, #ffe6e6 0%, #ffc9c9 100%);
+        border-left: 5px solid #dc3545;
     }
 
     .suggestions {
-        background: #fff3cd;
-    }
-
-    .resources {
-        background: #d4edda;
+        background: linear-gradient(135deg, #fff3cd 0%, #ffe69c 100%);
+        border-left: 5px solid #ffc107;
     }
 
     .jobs {
-        background: #cce5ff;
+        background: linear-gradient(135deg, #cce5ff 0%, #b3d7ff 100%);
+        border-left: 5px solid #007bff;
+    }
+
+    .resources-detail {
+        background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+        border-left: 5px solid #667eea;
+    }
+
+    .resource-item {
+        margin: 20px 0;
+        padding: 20px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .resource-item h4 {
+        margin: 0 0 15px 0;
+        color: #667eea;
+        font-size: 1.1rem;
+        font-weight: 600;
+    }
+
+    .resource-item p {
+        margin: 10px 0;
+        font-weight: 600;
+        color: #4a5568;
+    }
+
+    .resource-item ul {
+        margin: 8px 0;
+        padding-left: 20px;
+        list-style: disc;
+    }
+
+    .resource-item li {
+        font-weight: 400;
+        padding: 5px 0;
+        color: #4a5568;
     }
 
     ul {
         list-style: none;
         padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
     }
 
-    li {
-        padding: 6px;
-        font-weight: bold;
+    .skills ul li, .suggestions ul li, .jobs ul li {
+        padding: 8px 16px;
+        background: rgba(255,255,255,0.7);
+        border-radius: 20px;
+        font-weight: 500;
+        font-size: 0.9rem;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
     }
 
     a {
-        color: #007bff;
+        color: #667eea;
         text-decoration: none;
+        font-weight: 500;
+    }
+
+    a:hover {
+        text-decoration: underline;
     }
 
     .btn {
         display: inline-block;
-        margin-top: 20px;
-        padding: 10px 20px;
-        background: #ff6f61;
+        margin-top: 30px;
+        padding: 15px 40px;
+        background: linear-gradient(135deg, #ff6f61 0%, #ff8a80 100%);
         color: white;
-        border-radius: 6px;
+        border-radius: 12px;
         text-decoration: none;
+        font-weight: 600;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 20px rgba(255, 111, 97, 0.4);
     }
 
     .btn:hover {
-        background: #e85c50;
+        transform: translateY(-2px);
+        box-shadow: 0 15px 30px rgba(255, 111, 97, 0.5);
+    }
+
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .container {
+            padding: 25px;
+            margin: 20px auto;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+        }
     }
 </style>
 
-</head><body><div class="container"><h1>AI Career Suggestions</h1>
+</head><body><div class="container">
+    <h1>💡 AI Career Suggestions</h1>
 
 <!-- Missing Skills -->
 <div class="card skills">
@@ -97,39 +193,38 @@
     </ul>
 </div>
 
-<!-- Learning Resources -->
-<div class="card resources">
-    <h3>Learning Resources</h3>
+<!-- Job Roles -->
+{% if job_roles %}
+<div class="card jobs">
+    <h3>🎯 Recommended Job Roles</h3>
     <ul>
-        <li><a href="https://www.w3schools.com/">Learn basics on W3Schools</a></li>
-        <li><a href="https://www.geeksforgeeks.org/">Practice on GeeksforGeeks</a></li>
-        <li><a href="https://www.coursera.org/">Courses on Coursera</a></li>
-        <li><a href="https://www.udemy.com/">Skill courses on Udemy</a></li>
+        {% for role in job_roles %}
+        <li>{{ role }}</li>
+        {% endfor %}
     </ul>
 </div>
+{% endif %}
 
-<!-- Job Suggestions -->
-<div class="card jobs">
-    <h3>Job Roles You Can Try</h3>
-    <ul>
-        {% if "python" in skills %}
-        <li>Python Developer</li>
-        <li>Data Analyst</li>
-        {% endif %}
-
-        {% if "java" in skills %}
-        <li>Java Developer</li>
-        {% endif %}
-
-        {% if "html" in skills or "css" in skills %}
-        <li>Frontend Developer</li>
-        <li>Web Designer</li>
-        {% endif %}
-
-        {% if "machine learning" in skills %}
-        <li>Machine Learning Engineer</li>
-        {% endif %}
-    </ul>
+<!-- Detailed Learning Resources -->
+<div class="card resources-detail">
+    <h3>📚 Detailed Learning Resources</h3>
+    {% for skill, resource in resources.items() %}
+    <div class="resource-item">
+        <h4>{{ skill|title }}</h4>
+        <p><strong>Courses:</strong></p>
+        <ul>
+            {% for course in resource.courses %}
+            <li>{{ course }}</li>
+            {% endfor %}
+        </ul>
+        <p><strong>Books:</strong></p>
+        <ul>
+            {% for book in resource.books %}
+            <li>{{ book }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endfor %}
 </div>
 
 <a href="/" class="btn">⬅ Back to Home</a>
